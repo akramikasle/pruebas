@@ -1,0 +1,135 @@
+# ==========================================
+# UNIDAD ORGANIZATIVA
+# ==========================================
+
+dn: ou=people,dc=servinexa,dc=dom
+objectClass: top
+objectClass: organizationalUnit
+ou: people
+
+# ==========================================
+# GRUPOS (posixGroup)
+# ==========================================
+
+dn: cn=direccion,ou=people,dc=servinexa,dc=dom
+objectClass: top
+objectClass: posixGroup
+cn: direccion
+gidNumber: 5001
+memberUid: erlantz
+
+dn: cn=tecnicos,ou=people,dc=servinexa,dc=dom
+objectClass: top
+objectClass: posixGroup
+cn: tecnicos
+gidNumber: 5002
+memberUid: akram
+memberUid: mohammad
+
+dn: cn=marketing,ou=people,dc=servinexa,dc=dom
+objectClass: top
+objectClass: posixGroup
+cn: marketing
+gidNumber: 5003
+memberUid: pedro
+
+dn: cn=desarrollo,ou=people,dc=servinexa,dc=dom
+objectClass: top
+objectClass: posixGroup
+cn: desarrollo
+gidNumber: 5004
+memberUid: anthony
+
+dn: cn=administradores,ou=people,dc=servinexa,dc=dom
+objectClass: top
+objectClass: posixGroup
+cn: administradores
+gidNumber: 5005
+memberUid: admin
+
+# ==========================================
+# USUARIOS (inetOrgPerson + posixAccount)
+# ==========================================
+
+dn: uid=erlantz,ou=people,dc=servinexa,dc=dom
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+cn: erlantz
+sn: erlantz
+uid: erlantz
+uidNumber: 10001
+gidNumber: 5001
+homeDirectory: /home/erlantz
+loginShell: /bin/bash
+userPassword: {CLEARTEXT}Abcd*1234
+
+dn: uid=akram,ou=people,dc=servinexa,dc=dom
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+cn: akram
+sn: akram
+uid: akram
+uidNumber: 10002
+gidNumber: 5002
+homeDirectory: /home/akram
+loginShell: /bin/bash
+userPassword: {CLEARTEXT}Abcd*1234
+
+dn: uid=mohammad,ou=people,dc=servinexa,dc=dom
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+cn: mohammad
+sn: mohammad
+uid: mohammad
+uidNumber: 10003
+gidNumber: 5002
+homeDirectory: /home/mohammad
+loginShell: /bin/bash
+userPassword: {CLEARTEXT}Abcd*1234
+
+dn: uid=pedro,ou=people,dc=servinexa,dc=dom
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+cn: pedro
+sn: pedro
+uid: pedro
+uidNumber: 10004
+gidNumber: 5003
+homeDirectory: /home/pedro
+loginShell: /bin/nologin
+userPassword: {CLEARTEXT}Abcd*1234
+
+dn: uid=anthony,ou=people,dc=servinexa,dc=dom
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+cn: anthony
+sn: anthony
+uid: anthony
+uidNumber: 10005
+gidNumber: 5004
+homeDirectory: /home/anthony
+loginShell: /bin/bash
+userPassword: {CLEARTEXT}Abcd*1234
+
+dn: uid=admin,ou=people,dc=servinexa,dc=dom
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+cn: admin
+sn: admin
+uid: admin
+uidNumber: 10006
+gidNumber: 5005
+homeDirectory: /home/admin
+userPassword: {CLEARTEXT}Abcd*1234
