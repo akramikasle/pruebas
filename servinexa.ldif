@@ -56,7 +56,7 @@ uidNumber: 10001
 gidNumber: 5001
 homeDirectory: /home/erlantz
 loginShell: /bin/bash
-userPassword: {CLEARTEXT}Abcd*1234
+userPassword: Abcd*1234
 
 dn: uid=akram,ou=people,dc=servinexa,dc=dom
 objectClass: top
@@ -70,7 +70,7 @@ uidNumber: 10002
 gidNumber: 5002
 homeDirectory: /home/akram
 loginShell: /bin/bash
-userPassword: {CLEARTEXT}Abcd*1234
+userPassword: Abcd*1234
 
 dn: uid=mohammad,ou=people,dc=servinexa,dc=dom
 objectClass: top
@@ -84,7 +84,7 @@ uidNumber: 10003
 gidNumber: 5002
 homeDirectory: /home/mohammad
 loginShell: /bin/bash
-userPassword: {CLEARTEXT}Abcd*1234
+userPassword: Abcd*1234
 
 dn: uid=pedro,ou=people,dc=servinexa,dc=dom
 objectClass: top
@@ -98,7 +98,7 @@ uidNumber: 10004
 gidNumber: 5003
 homeDirectory: /home/pedro
 loginShell: /bin/nologin
-userPassword: {CLEARTEXT}Abcd*1234
+userPassword: Abcd*1234
 
 dn: uid=anthony,ou=people,dc=servinexa,dc=dom
 objectClass: top
@@ -112,4 +112,4 @@ uidNumber: 10005
 gidNumber: 5004
 homeDirectory: /home/anthony
 loginShell: /bin/bash
-userPassword: {CLEARTEXT}Abcd*1234
+userPassword: Abcd*1234
