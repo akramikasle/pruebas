@@ -1,0 +1,3 @@
+sudo apt install slapd ldap-utils
+sudo dpkg-reconfigure slapd
+ldapadd -x -H ldap://localhost -D "cn=admin,dc=servinexa,dc=dom" -W -f servinexa.ldif
