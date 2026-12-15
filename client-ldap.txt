@@ -1,0 +1,27 @@
+sudo apt install libnss-ldapd libpam-ldapd nslcd ldap-utils
+ldapsearch -x -LLL -H ldap://192.168.1.1 -b "dc=servinexa,dc=dom" "(uid=akram)"
+sudo nano /etc/nslcd.conf
+#########################
+uid nslcd
+gid nslcd
+
+uri ldap://10.10.10.1
+base dc=example,dc=com
+
+ssl no
+tls_reqcert never
+#########################
+cat /etc/nsswitch.conf
+#########################
+passwd:         files systemd ldap
+group:          files systemd ldap
+shadow:         files systemd ldap
+#########################
+sudo pam-auth-update
+#Unix authentication
+#LDAP Authentication
+#Create home directory on login
+sudo systemctl enable nslcd
+getent passwd akram
+id akram
+su - akram
