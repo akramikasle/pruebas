@@ -65,6 +65,8 @@ auth_provider = ldap
 ldap_uri = ldap://${SERVER_IP}
 ldap_search_base = ${BASE_DN}
 cache_credentials = True
+ldap_id_use_start_tls = False
+ldap_tls_reqcert = never
 ldap_auth_disable_tls_never_use_in_production = true
 EOF
 
@@ -92,8 +94,13 @@ pam-auth-update --enable mkhomedir
 echo ">>> Reiniciando SSSD..."
 systemctl enable sssd
 systemctl restart sssd
-sleep 2
 sss_cache -E >/dev/null 2>&1 || true
+for i in {1..10}; do
+  if getent passwd "$TEST_USER" >/dev/null 2>&1; then
+    break
+  fi
+  sleep 1
+done
 
 # ---------- 7. Verificación ----------
 echo
