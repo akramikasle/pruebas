@@ -25,3 +25,9 @@ sudo systemctl enable nslcd
 getent passwd akram
 id akram
 su - akram
+sudo tee /etc/apparmor.d/local/unix-chkpwd > /dev/null <<'EOF'
+/run/nslcd/socket rw,
+/att/unix-chkpwd/run/nslcd/socket rw,
+EOF
+
+sudo apparmor_parser -r /etc/apparmor.d/unix-chkpwd
