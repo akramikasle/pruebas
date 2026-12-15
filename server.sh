@@ -53,7 +53,8 @@ printf '%s' "$ADMIN_PASS" > "$PASSFILE"
 echo ">>> Preconfigurando e instalando slapd..."
 export DEBIAN_FRONTEND=noninteractive
 
-debconf-set-selections <<EOF
+preseed() {
+  debconf-set-selections <<EOF
 slapd slapd/no_configuration boolean false
 slapd slapd/domain string ${DOMAIN}
 shared/organization string ${ORG}
@@ -65,12 +66,20 @@ slapd slapd/backend select MDB
 slapd slapd/purge_database boolean false
 slapd slapd/move_old_database boolean true
 EOF
+}
 
 apt-get update -y
-apt-get install -y slapd ldap-utils
 
-# Aplicar la configuración (útil si slapd ya estaba instalado)
-dpkg-reconfigure -f noninteractive slapd
+if dpkg -s slapd >/dev/null 2>&1; then
+  # slapd ya instalado: hay que volver a preconfigurar JUSTO antes de reconfigurar,
+  # porque debconf borra las contraseñas después de usarlas.
+  echo ">>> slapd ya instalado, reconfigurando..."
+  preseed
+  dpkg-reconfigure -f noninteractive slapd
+else
+  preseed
+  apt-get install -y slapd ldap-utils
+fi
 
 # ---------- 2. Escuchar en todas las interfaces ----------
 if [[ -f /etc/default/slapd ]]; then
@@ -83,6 +92,32 @@ fi
 
 systemctl enable slapd
 systemctl restart slapd
+
+# Esperar a que slapd responda por el socket local
+for i in {1..15}; do
+  if ldapwhoami -Y EXTERNAL -H ldapi:/// -Q >/dev/null 2>&1; then
+    break
+  fi
+  sleep 1
+done
+
+# ---------- 2b. Forzar la contraseña del admin (a prueba de fallos de debconf) ----------
+echo ">>> Fijando la contraseña del administrador..."
+ADMIN_HASH="$(slappasswd -s "$ADMIN_PASS")"
+ldapmodify -Y EXTERNAL -H ldapi:/// -Q <<EOF
+dn: olcDatabase={1}mdb,cn=config
+changetype: modify
+replace: olcRootPW
+olcRootPW: ${ADMIN_HASH}
+EOF
+
+# Verificar que el login del admin funciona antes de continuar
+if ! ldapwhoami -x -H ldap://localhost -D "$ADMIN_DN" -y "$PASSFILE" >/dev/null 2>&1; then
+  echo "ERROR: no se puede autenticar como ${ADMIN_DN}." >&2
+  echo "Comprueba el dominio con: sudo slapcat -b cn=config | grep -E 'olcSuffix|olcRootDN'" >&2
+  exit 1
+fi
+echo "    Login de admin correcto."
 
 # ---------- 3. Firewall: desactivar ufw si existe ----------
 if command -v ufw >/dev/null 2>&1; then
