@@ -40,13 +40,6 @@ cn: desarrollo
 gidNumber: 5004
 memberUid: anthony
 
-dn: cn=administradores,ou=people,dc=servinexa,dc=dom
-objectClass: top
-objectClass: posixGroup
-cn: administradores
-gidNumber: 5005
-memberUid: admin
-
 # ==========================================
 # USUARIOS (inetOrgPerson + posixAccount)
 # ==========================================
@@ -119,17 +112,4 @@ uidNumber: 10005
 gidNumber: 5004
 homeDirectory: /home/anthony
 loginShell: /bin/bash
-userPassword: {CLEARTEXT}Abcd*1234
-
-dn: uid=admin,ou=people,dc=servinexa,dc=dom
-objectClass: top
-objectClass: inetOrgPerson
-objectClass: posixAccount
-objectClass: shadowAccount
-cn: admin
-sn: admin
-uid: admin
-uidNumber: 10006
-gidNumber: 5005
-homeDirectory: /home/admin
 userPassword: {CLEARTEXT}Abcd*1234
