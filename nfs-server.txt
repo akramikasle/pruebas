@@ -1,1 +1,12 @@
-
+sudo apt install nfs-kernel-server
+sudo nano /etc/exports
+/srv/sfs/publico     192.168.1.0/24(ro,all_squash,sync,no_subtree_check)
+/srv/sfs/direccion   192.168.1.0/24(rw,sync,no_subtree_check)
+/srv/sfs/tecnicos    192.168.1.0/24(rw,sync,no_subtree_check)
+/srv/sfs/marketing   192.168.1.0/24(rw,sync,no_subtree_check)
+/srv/sfs/desarrollo  192.168.1.0/24(rw,sync,no_subtree_check)
+sudo exportfs -ra
+sudo exportfs -v
+sudo systemctl enable --now nfs-kernel-server
+sudo systemctl status nfs-kernel-server
+sudo ss -tlnp | grep 2049
