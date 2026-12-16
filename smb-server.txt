@@ -1,0 +1,4 @@
+sudo apt install samba
+sudo ldapadd -Y EXTERNAL -H ldapi:/// -f samba.ldif
+sudo smbpasswd -w 'Abcd*1234'
+sudo smbpasswd -a anthony
