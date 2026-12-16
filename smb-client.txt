@@ -1,0 +1,9 @@
+//192.168.1.1/publico  /mnt/samba/publico  cifs  guest,vers=3.0,_netdev,nofail  0  0
+sudo nano /root/.smbcred-akram
+##################################
+username=akram
+password=Abcd*1234
+###################################
+sudo chmod 600 /root/.smbcred-akram
+//192.168.1.1/tecnicos  /mnt/samba/tecnicos  cifs  credentials=/root/.smbcred-akram,uid=akram,gid=tecnicos,vers=3.0,_netdev,nofail  0  0
+sudo mount -a
