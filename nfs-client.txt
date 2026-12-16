@@ -1,0 +1,12 @@
+sudo apt install nfs-common
+showmount -e 192.168.1.1
+
+sudo nano /etc/fstab
+192.168.1.1:/srv/sfs/publico     /mnt/nfs/publico     nfs  defaults,_netdev,nofail  0  0
+192.168.1.1:/srv/sfs/direccion   /mnt/nfs/direccion   nfs  defaults,_netdev,nofail  0  0
+192.168.1.1:/srv/sfs/tecnicos    /mnt/nfs/tecnicos    nfs  defaults,_netdev,nofail  0  0
+192.168.1.1:/srv/sfs/marketing   /mnt/nfs/marketing   nfs  defaults,_netdev,nofail  0  0
+192.168.1.1:/srv/sfs/desarrollo  /mnt/nfs/desarrollo  nfs  defaults,_netdev,nofail  0  0
+
+sudo umount /mnt/nfs/*
+sudo mount -a
