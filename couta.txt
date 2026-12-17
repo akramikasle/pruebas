@@ -1,0 +1,35 @@
+sudo apt install quota -y
+sudo nano /etc/fstab
+UUID=1234-abcd  /  ext4  defaults,usrquota,grpquota  0  1
+
+sudo findmnt --verify
+
+sudo mount -o remount /
+sudo quotacheck -cugm /
+sudo quotaon -v /
+
+# Usuarios
+sudo setquota -u erlantz  15728640 20971520 100000 120000 /
+sudo setquota -u akram    15728640 20971520 20000  30000 /
+sudo setquota -u mohammad 15728640 20971520 20000  30000 /
+sudo setquota -u anthony  15728640 20971520 50000  60000 /
+sudo setquota -u pedro    15728640 20971520 10000  15000 /
+
+# Grupos
+sudo setquota -g direccion   20971520 26214400 200000 250000 /
+sudo setquota -g tecnicos    20971520 26214400 100000 120000 /
+sudo setquota -g marketing   20971520 26214400 150000 200000 /
+sudo setquota -g desarrollo  20971520 26214400 300000 400000 /
+
+sudo quota -u akram
+sudo quota -g tecnicos
+sudo repquota -aus
+sudo repquota -ags
+
+sudo quota -u akram
+sudo quota -g tecnicos
+sudo repquota -aus
+sudo repquota -ags
+
+sudo setquota -u akram 1048576 2097152 20000 30000 /     # 1G / 2G
+sudo -u akram fallocate -l 3G /srv/samba/tecnicos/prueba
